@@ -1,4 +1,4 @@
-const CACHE_NAME = "asistencia-tua-v1";
+const CACHE_NAME = "asistencia-tua-v2";
 const ARCHIVOS = ["asistencia.html", "asistencia.css", "asistencia.js"];
 
 self.addEventListener("install", (e) => {
