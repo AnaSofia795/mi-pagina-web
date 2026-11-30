@@ -1,1 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asistencia GTU - @tua.edu.mx</title>
+  <link rel="stylesheet" href="asistencia.css">
+</head>
+<body>
+  <main class="contenedor">
+    <h1>Registro de Asistencia</h1>
+    <p class="subtitulo">Grupo Tecnológico Universitario</p>
+    <p id="estado-red" class="badge online">En línea</p>
+
+    <form id="form-asistencia">
+      <label for="correo">Correo institucional:</label>
+      <input type="email" id="correo" placeholder="alumno@tua.edu.mx" required>
+
+      <button type="button" id="btn-ubicacion">1. Verificar Ubicación</button>
+      <p id="info-ubicacion">Ubicación pendiente...</p>
+
+      <button type="submit" id="btn-registrar" disabled>2. Registrar Asistencia</button>
+    </form>
+
+    <div id="mensaje"></div>
+    <p class="pendientes">Pendientes por enviar (Offline): <strong id="contador-offline">0</strong></p>
+  </main>
+
+  <script src="asistencia.js"></script>
+</body>
+</html>
 
