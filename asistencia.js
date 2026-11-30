@@ -1,5 +1,5 @@
 // 1. PEGA AQUÍ LA URL QUE TE DIO GOOGLE APPS SCRIPT:
-const URL_GOOGLE_SHEETS = "PEGA_AQUI_TU_URL_DE_APPS_SCRIPT";
+const URL_GOOGLE_SHEETS = "https://script.google.com/macros/s/AKfycbxdUBC3H8_a_ega1_VFyEHA1KKEQz42Xww_W23ILsVmX7fekeYDEBz9PgzDjqHBw23X/exec";
 
 // 2. CONFIGURACIÓN DEL CAMPUS (GTU Aguascalientes)
 const DOMINIO_PERMITIDO = "@tua.edu.mx";
