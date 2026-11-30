@@ -3,8 +3,8 @@ const URL_GOOGLE_SHEETS = "PEGA_AQUI_TU_URL_DE_APPS_SCRIPT";
 
 // 2. CONFIGURACIÓN DEL CAMPUS (GTU Aguascalientes)
 const DOMINIO_PERMITIDO = "@tua.edu.mx";
-const LAT_CAMPUS = 21.8818;      // Cambia por la latitud exacta de tu plantel en Google Maps
-const LON_CAMPUS = -102.2916;    // Cambia por la longitud exacta de tu plantel en Google Maps
+const LAT_CAMPUS = 25.786244;      // Cambia por la latitud exacta de tu plantel en Google Maps
+const LON_CAMPUS = -100.321317;    // Cambia por la longitud exacta de tu plantel en Google Maps
 const RADIO_MAXIMO_METROS = 150; // Metros permitidos alrededor del plantel
 
 let ubicacionValida = false;
