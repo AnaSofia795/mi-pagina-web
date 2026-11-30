@@ -1,11 +1,11 @@
-// 1. PEGA AQUÍ LA URL QUE TE DIO GOOGLE APPS SCRIPT:
+// 1. URL DE TU GOOGLE APPS SCRIPT:
 const URL_GOOGLE_SHEETS = "https://script.google.com/macros/s/AKfycbxdUBC3H8_a_ega1_VFyEHA1KKEQz42Xww_W23ILsVmX7fekeYDEBz9PgzDjqHBw23X/exec";
 
-// 2. CONFIGURACIÓN DEL CAMPUS (GTU Aguascalientes)
+// 2. CONFIGURACIÓN DEL CAMPUS:
 const DOMINIO_PERMITIDO = "@tua.edu.mx";
-const LAT_CAMPUS = 25.786244;      // Cambia por la latitud exacta de tu plantel en Google Maps
-const LON_CAMPUS = -100.321317;    // Cambia por la longitud exacta de tu plantel en Google Maps
-const RADIO_MAXIMO_METROS = 150; // Metros permitidos alrededor del plantel
+const LAT_CAMPUS = 25.786244;
+const LON_CAMPUS = -100.321317;
+const RADIO_MAXIMO_METROS = 150;
 
 let ubicacionValida = false;
 let coordsActuales = null;
@@ -117,6 +117,7 @@ async function sincronizarPendientes() {
       await fetch(URL_GOOGLE_SHEETS, {
         method: "POST",
         mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(item)
       });
     } catch (error) {
