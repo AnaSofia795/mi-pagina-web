@@ -1,5 +1,5 @@
-// 1. URL DE TU GOOGLE APPS SCRIPT:
-const URL_GOOGLE_SHEETS = "https://script.google.com/macros/s/AKfycbxdUBC3H8_a_ega1_VFyEHA1KKEQz42Xww_W23ILsVmX7fekeYDEBz9PgzDjqHBw23X/exec";
+// 1. URL DE TU NUEVO GOOGLE APPS SCRIPT:
+const URL_GOOGLE_SHEETS = "https://script.google.com/macros/s/AKfycbwERS5YeGbFEjLxPPw7Pmvjmp-_B4VeOAL4nvFe6G3wILVcHaPRfUsywVVGzEJhvHWN4w/exec";
 
 // 2. CONFIGURACIÓN DEL CAMPUS:
 const DOMINIO_PERMITIDO = "@tua.edu.mx";
@@ -55,9 +55,12 @@ document.getElementById("btn-ubicacion").addEventListener("click", () => {
       } else {
         ubicacionValida = false;
         info.textContent = `❌ Estás fuera del plantel (a ${Math.round(distancia)} m)`;
+        document.getElementById("btn-registrar").disabled = true;
       }
     },
     () => {
+      ubicacionValida = false;
+      document.getElementById("btn-registrar").disabled = true;
       info.textContent = "❌ Activa el GPS de tu teléfono y concede permiso de ubicación.";
     },
     { enableHighAccuracy: true }
@@ -67,24 +70,38 @@ document.getElementById("btn-ubicacion").addEventListener("click", () => {
 document.getElementById("form-asistencia").addEventListener("submit", async (e) => {
   e.preventDefault();
   const correo = document.getElementById("correo").value.trim().toLowerCase();
+  const carrera = document.getElementById("carrera").value;
+  const modalidad = document.getElementById("modalidad").value;
   const mensaje = document.getElementById("mensaje");
 
   if (!correo.endsWith(DOMINIO_PERMITIDO)) {
     mensaje.textContent = `❌ Debes usar tu correo institucional (${DOMINIO_PERMITIDO})`;
     return;
   }
-  if (!ubicacionValida) return;
+  if (!carrera) {
+    mensaje.textContent = "❌ Selecciona tu carrera.";
+    return;
+  }
+  if (!modalidad) {
+    mensaje.textContent = "❌ Selecciona tu modalidad o turno.";
+    return;
+  }
+  if (!ubicacionValida || !coordsActuales) return;
 
   const registro = {
     correo,
+    carrera,
+    modalidad,
     latitud: coordsActuales.latitude,
     longitud: coordsActuales.longitude
   };
 
   guardarEnCola(registro);
   document.getElementById("form-asistencia").reset();
+  document.getElementById("info-ubicacion").textContent = "Ubicación pendiente de verificar.";
   document.getElementById("btn-registrar").disabled = true;
   ubicacionValida = false;
+  coordsActuales = null;
 
   if (navigator.onLine) {
     mensaje.textContent = "Enviando asistencia a Google Sheets...";
