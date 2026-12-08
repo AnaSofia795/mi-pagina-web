@@ -1,32 +1,86 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Asistencia GTU - @tua.edu.mx</title>
-  <link rel="stylesheet" href="asistencia.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pase de Asistencia | GTU Campus Escobedo</title>
+  <link rel="stylesheet" href="asistencia.css" />
 </head>
 <body>
-  <main class="contenedor">
-    <h1>Registro de Asistencia</h1>
-    <p class="subtitulo">Grupo Tecnológico Universitario</p>
-    <p id="estado-red" class="badge online">En línea</p>
+  <header class="barra-superior">
+    <div class="marca-gtu">
+      <div class="escudo-gtu">GTU</div>
+      <div class="texto-marca">
+        <span class="marca-titulo">GRUPO TECNOLÓGICO UNIVERSITARIO</span>
+        <span class="marca-campus">CAMPUS ESCOBEDO</span>
+      </div>
+    </div>
+    <span id="estado-red" class="badge online">En línea</span>
+  </header>
 
-    <form id="form-asistencia">
-      <label for="correo">Correo institucional:</label>
-      <input type="email" id="correo" placeholder="alumno@tua.edu.mx" required>
+  <main class="pantalla-principal">
+    <img src="imagenes/tecuni.jpeg" alt="Grupo Tecnológico Universitario Campus Escobedo" class="fondo-campus" />
+    <div class="capa-oscura"></div>
 
-      <button type="button" id="btn-ubicacion">1. Verificar Ubicación</button>
-      <p id="info-ubicacion">Ubicación pendiente...</p>
+    <section class="contenedor">
+      <div class="encabezado-tarjeta">
+        <p class="etiqueta-superior">UNIVERSIDAD / POSGRADOS</p>
+        <h1>Registro de Asistencia</h1>
+        <p class="subtitulo">Verifica tu ubicación en el campus y envía tu correo institucional.</p>
+      </div>
 
-      <button type="submit" id="btn-registrar" disabled>2. Registrar Asistencia</button>
-    </form>
+      <form id="form-asistencia">
+        <label for="correo">Correo institucional</label>
+        <input
+          type="email"
+          id="correo"
+          placeholder="Ej. tue0000123@tua.edu.mx"
+          autocomplete="email"
+          required
+        />
 
-    <div id="mensaje"></div>
-    <p class="pendientes">Pendientes por enviar (Offline): <strong id="contador-offline">0</strong></p>
+        <label for="carrera">Licenciatura</label>
+        <select id="carrera" required>
+          <option value="" selected disabled>Selecciona tu carrera</option>
+          <option value="Ingeniería en Sistemas Computacionales">Ingeniería en Sistemas Computacionales</option>
+          <option value="Ingeniería Industrial">Ingeniería Industrial</option>
+          <option value="Administración y Gestión de Empresas">Administración y Gestión de Empresas</option>
+          <option value="Comercio Electrónico">Comercio Electrónico</option>
+          <option value="Derecho">Derecho</option>
+          <option value="Arquitectura">Arquitectura</option>
+          <option value="Contaduría Pública y Finanzas">Contaduría Pública y Finanzas</option>
+          <option value="Ciencias Forenses y Criminalística">Ciencias Forenses y Criminalística</option>
+          <option value="Mercadotecnia Estratégica e Innovación">Mercadotecnia Estratégica e Innovación</option>
+          <option value="Arte Interactivo y Cultura Digital">Arte Interactivo y Cultura Digital</option>
+          <option value="Pedagogía">Pedagogía</option>
+        </select>
+
+        <label for="modalidad">Modalidad / Turno</label>
+        <select id="modalidad" required>
+          <option value="" selected disabled>Selecciona modalidad</option>
+          <option value="Escolarizada">Escolarizada</option>
+          <option value="Nocturna">Nocturna</option>
+          <option value="Sabatina">Sabatina</option>
+        </select>
+
+        <button type="button" id="btn-ubicacion" class="btn-secundario">
+          Verificar ubicación GPS
+        </button>
+        <div id="info-ubicacion">Ubicación pendiente de verificar.</div>
+
+        <button type="submit" id="btn-registrar" class="btn-primario" disabled>
+          Registrar asistencia
+        </button>
+      </form>
+
+      <div id="mensaje"></div>
+
+      <div class="pendientes">
+        Registros pendientes por sincronizar: <strong id="contador-offline">0</strong>
+      </div>
+    </section>
   </main>
 
   <script src="asistencia.js"></script>
 </body>
 </html>
-
