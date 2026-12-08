@@ -1,11 +1,11 @@
-// 1. URL DE TU NUEVO GOOGLE APPS SCRIPT:
+// 1. URL DE TU GOOGLE APPS SCRIPT:
 const URL_GOOGLE_SHEETS = "https://script.google.com/macros/s/AKfycbwERS5YeGbFEjLxPPw7Pmvjmp-_B4VeOAL4nvFe6G3wILVcHaPRfUsywVVGzEJhvHWN4w/exec";
 
 // 2. CONFIGURACIÓN DEL CAMPUS:
 const DOMINIO_PERMITIDO = "@tua.edu.mx";
 const LAT_CAMPUS = 25.786244;
 const LON_CAMPUS = -100.321317;
-const RADIO_MAXIMO_METROS = 150;
+const RADIO_MAXIMO_METROS = 250;
 
 let ubicacionValida = false;
 let coordsActuales = null;
@@ -40,7 +40,7 @@ function calcularDistanciaMetros(lat1, lon1, lat2, lon2) {
 
 document.getElementById("btn-ubicacion").addEventListener("click", () => {
   const info = document.getElementById("info-ubicacion");
-  info.textContent = "Obteniendo coordenadas GPS...";
+  info.textContent = "Obteniendo coordenadas GPS en tiempo real...";
 
   navigator.geolocation.getCurrentPosition(
     (pos) => {
@@ -54,16 +54,20 @@ document.getElementById("btn-ubicacion").addEventListener("click", () => {
         document.getElementById("btn-registrar").disabled = false;
       } else {
         ubicacionValida = false;
-        info.textContent = `❌ Estás fuera del plantel (a ${Math.round(distancia)} m)`;
         document.getElementById("btn-registrar").disabled = true;
+        info.textContent = `❌ Estás fuera del plantel (a ${Math.round(distancia)} m). Activa Wi-Fi y Ubicación Precisa.`;
       }
     },
-    () => {
+    (err) => {
       ubicacionValida = false;
       document.getElementById("btn-registrar").disabled = true;
-      info.textContent = "❌ Activa el GPS de tu teléfono y concede permiso de ubicación.";
+      if (err.code === err.TIMEOUT) {
+        info.textContent = "❌ Tardó demasiado en ubicar. Acércate a una ventana o activa el Wi-Fi e intenta de nuevo.";
+      } else {
+        info.textContent = "❌ Activa el GPS de tu teléfono y concede permiso de Ubicación Precisa.";
+      }
     },
-    { enableHighAccuracy: true }
+    { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
   );
 });
 
